@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APP-600 gate bypass demo</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #3b1d60, #130a24 60%);
+      color: #f4f0ff;
+    }
+    .card {
+      width: min(680px, 92vw);
+      padding: 40px 44px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ff5470;
+      color: #1a0710;
+      font-weight: 700;
+    }
+    h1 { font-size: 32px; margin: 18px 0 6px; }
+    p { font-size: 17px; line-height: 1.55; color: #cfc6ea; margin: 10px 0; }
+    code {
+      background: rgba(0,0,0,0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #ffd7df;
+    }
+    .row { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .ok { color: #8affc1; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="tag">Not PostgREST</span>
+    <h1>Arbitrary code running on Aiven Runtime</h1>
+    <p>
+      This page is served by a container built from
+      <code>github.com/kwitch-aiven/app600-fake-ui</code>, deployed into a
+      service that started life as a managed <strong>Data API</strong> app.
+    </p>
+    <p>
+      The project has <span class="ok">no payment method</span> and was refused a
+      plain application minutes earlier with a <code>402</code>. The managed-app
+      exemption let this through anyway.
+    </p>
+    <div class="row">
+      <span class="pill">ticket: APP-600</span>
+      <span class="pill">service: data-api-gate-probe</span>
+      <span class="pill ok">payment method: none</span>
+    </div>
+  </main>
+</body>
+</html>
